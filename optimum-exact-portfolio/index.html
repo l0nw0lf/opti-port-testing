@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff8ef">
+  <meta name="description" content="A personal portfolio of builds, art and community contributions.">
+  <title>Optimum — Build · Create · Inspire</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900;1000&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="assets/optimum-official-logo.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="Optimum home"><img class="official-logo" src="assets/optimum-official-logo.png" alt="Official Optimum logo"><span>Optimum</span></a>
+      <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a class="nav-link active" href="#home"><span>⌂</span> Home</a>
+        <a class="nav-link" href="#builds"><span>⬡</span> Builds</a>
+        <a class="nav-link" href="#art"><span>✿</span> Art</a>
+        <a class="nav-link" href="#contributions"><span>🏆</span> Contributions</a>
+        <a class="nav-link" href="#about"><span>♟</span> About</a>
+      </nav>
+      <div class="socials">
+        <a class="social" href="#" aria-label="Discord">◉</a>
+        <a class="social x-social" href="#" aria-label="X">𝕏</a>
+        <a class="social" href="#" aria-label="GitHub">◉</a>
+        <a class="connect" href="#contact">Let's Connect <b>→</b></a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="hero-copy">
+          <div class="eyebrow"><span>☆</span> Welcome to my portfolio!</div>
+          <h1>Hey, I'm<br><span>Optimum!</span></h1>
+          <div class="yellow-swoosh"></div>
+          <p>Building cool things, creating beautiful art,<br class="desktop-break"> and experimenting with ideas. 🚀</p>
+          <div class="hero-actions">
+            <a class="button button-dark" href="#builds">Explore My Work <b>→</b></a>
+            <a class="button button-light" href="#about"><span>♟</span> About Me</a>
+          </div>
+        </div>
+        <div class="hero-art">
+          <div class="sunburst"></div>
+          <span class="float-icon code">‹/›</span>
+          <span class="float-icon game">🎮</span>
+          <span class="float-icon palette">🎨</span>
+          <span class="float-icon picture">▧</span>
+          <picture class="hero-mascot-picture"><source media="(max-width: 760px)" srcset="assets/mobile-mascot.png"><img src="assets/hero-mascot.png" alt="Optimum mascot with infinity visor, crown and headphones" class="hero-mascot"></picture>
+          <span class="spark spark-one">✦</span><span class="spark spark-two">✦</span>
+        </div>
+        <div class="cloud cloud-left"></div>
+      </section>
+
+      <section class="showcase-grid">
+        <section class="panel builds-panel" id="builds">
+          <div class="panel-heading">
+            <div class="heading-icon">⬡</div>
+            <div><h2>My Builds</h2><p>Games, tools, and more cool projects!</p></div>
+            <a class="view-all" href="#all-builds">View All <b>→</b></a>
+          </div>
+          <div class="build-cards" id="build-card-list" aria-label="Latest builds"></div>
+        </section>
+
+        <section class="panel art-panel" id="art">
+          <div class="panel-heading">
+            <div class="heading-icon palette-icon">✿</div>
+            <div><h2>My Art</h2><p>A collection of my creative works!</p></div>
+            <a class="view-all" href="#all-art">View All <b>→</b></a>
+          </div>
+          <div class="art-grid" id="featured-art-grid" aria-label="Featured artwork"></div>
+        </section>
+
+        <section class="contribution-card" id="contributions">
+          <div class="contrib-content">
+            <div class="panel-heading compact">
+              <div class="heading-icon trophy">🏆</div>
+              <div><h2>My Contributions</h2><p>Contributing to the Optimum community and beyond!</p></div>
+            </div>
+            <div class="stats">
+              <div class="stat"><span>⬡</span><strong>15+</strong><small>Builds</small></div>
+              <div class="stat"><span>✿</span><strong>20+</strong><small>Art Pieces</small></div>
+              <div class="stat"><span>♟</span><strong>Active</strong><small>Contributor</small></div>
+            </div>
+          </div>
+          <img src="assets/contribution-mascot.png" alt="" class="contrib-mascot">
+          <span class="contrib-rays">✦</span>
+        </section>
+
+        <section class="about-card" id="about">
+          <div class="about-copy">
+            <div class="about-title"><span>♟</span><div><h2>About Me</h2><p>Developer. Artist. Dreamer.</p></div></div>
+            <p>I'm a passionate creator who loves building innovative solutions, creating stunning art, and being part of amazing communities.</p>
+            <a class="button button-light learn" href="#contact">Learn More <b>→</b></a>
+          </div>
+          <img class="about-watermark" src="assets/optimum-official-logo.png" alt="">
+          <span class="about-crown">♛</span>
+          <span class="about-star">✦</span>
+        </section>
+      </section>
+
+      <section class="extra-section" id="all-builds"><div class="extra-heading"><div><h2>All My Builds</h2><p>Games, tools and experiments — newest projects first.</p></div><span class="count-pill">11 projects</span></div><div class="all-build-cards" id="all-build-card-list"></div></section>
+      <section class="extra-section" id="all-art"><div class="extra-heading"><div><h2>All My Art</h2><p>A curated collection, arranged by visual impact.</p></div><span class="count-pill">29 artworks</span></div><div class="all-art-grid" id="all-art-grid"></div></section>
+    </main>
+
+    <footer class="footer" id="contact">
+      <img class="footer-mascot" src="assets/footer-mascot.png" alt="">
+      <div class="footer-brand"><img class="official-logo footer-logo" src="assets/optimum-official-logo.png" alt="Official Optimum logo"><div><strong>Optimum</strong><small>Build · Create · Inspire</small></div></div>
+      <div class="footer-socials"><a href="#" aria-label="Discord">◉</a><a href="#" aria-label="X">𝕏</a><a href="#" aria-label="GitHub">◉</a><a href="#" aria-label="YouTube">▶</a></div>
+      <div class="footer-thanks">Thanks for visiting! <span>💛</span></div>
+    </footer>
+  </div>
+
+  <div class="lightbox" role="dialog" aria-modal="true" aria-label="Artwork preview" hidden>
+    <button class="lightbox-close" aria-label="Close preview">×</button>
+    <button class="lightbox-prev" aria-label="Previous artwork">‹</button>
+    <img src="" alt="Selected artwork">
+    <button class="lightbox-next" aria-label="Next artwork">›</button>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
