@@ -95,3 +95,20 @@ html{scroll-behavior:smooth}
  .contact-actions{margin-top:22px;gap:16px}
  .about-links{flex-direction:column;align-items:flex-start}
 }
+
+
+/* Bidirectional scroll reveals: replay on both downward and upward scrolling */
+.reveal{opacity:0;transform:translate3d(0,34px,0);clip-path:none;transition:opacity .68s ease,transform .78s cubic-bezier(.2,.72,.2,1);will-change:opacity,transform}
+.reveal.is-visible{opacity:1;transform:translate3d(0,0,0)}
+.art-tile{clip-path:inset(7% 0 7% 0);opacity:.2;transform:translate3d(0,32px,0);transition:clip-path .72s cubic-bezier(.2,.72,.2,1),opacity .65s ease,transform .78s cubic-bezier(.2,.72,.2,1)}
+.art-tile.in-view{clip-path:inset(0);opacity:1;transform:translate3d(0,0,0)}
+.art-tile img{transform:scale(1.045);transition:transform .9s cubic-bezier(.2,.72,.2,1)}
+.art-tile.in-view img{transform:scale(1)}
+@media(max-width:720px){
+ .reveal{transform:translate3d(0,22px,0);transition-duration:.55s,.62s}
+ .art-tile{clip-path:inset(4% 0 4% 0);opacity:.25;transform:translate3d(0,20px,0);transition-duration:.55s,.5s,.6s}
+ .art-tile img{transform:scale(1.025)}
+}
+@media(prefers-reduced-motion:reduce){
+ .reveal,.reveal.is-visible,.art-tile,.art-tile.in-view,.art-tile img,.art-tile.in-view img{opacity:1;transform:none;clip-path:none;transition:none;will-change:auto}
+}
