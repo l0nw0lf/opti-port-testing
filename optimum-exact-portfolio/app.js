@@ -18,6 +18,7 @@ const SOCIAL_LINKS={discord:"",x:"https://x.com/l0nw0lfx",github:"https://github
 const $=(s,root=document)=>root.querySelector(s);
 const $$=(s,root=document)=>[...root.querySelectorAll(s)];
 const toast=$(".toast");
+const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 let toastTimer;
 function notify(message){toast.textContent=message;toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),2600)}
 function projectCard(project,index,featured=false){
@@ -80,7 +81,6 @@ Object.entries(SOCIAL_LINKS).forEach(([name,url])=>{if(!url)return;const a=docum
 if(!socials.children.length){const note=document.createElement("span");note.className="copyright";note.textContent="SOCIAL LINKS TO BE ADDED";socials.append(note)}
 
 /* Scroll-linked motion system */
-const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const motionTargets=[
   {selector:".hero-visual",property:"--hero-shift",factor:-.105},
   {selector:".hero-visual",property:"--hero-tilt",factor:-.0018,suffix:"deg"},
