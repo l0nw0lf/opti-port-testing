@@ -1,10 +1,10 @@
 const builds = [
   {name:"Optimum racing",category:"Game",url:"https://apex-launchpad-cikd.vercel.app/",image:"assets/builds/optimum-racing.png"},
-  {name:"Optimum cross words",category:"Event Game",url:"https://optimum-words-uffv.vercel.app/",image:"assets/builds/optimum-cross-words.png"},
+  {name:"Optimum cross words",category:"Event Game",url:"https://optimum-words-uffv.vercel.app/",image:"assets/builds/optimum-cross-words.png",contribution:true,contributionType:"Community game",contributionDescription:"A playful word-game experience made around the Optimum community."},
   {name:"Optimum run",category:"Game",url:"https://optimum-runn.vercel.app/",image:"assets/builds/optimum-run.png"},
   {name:"Optimum maze",category:"Game",url:"https://optimum-maze-75ta.vercel.app/",image:"assets/builds/optimum-maze.png"},
   {name:"Optimum vault",category:"Game",url:"https://optimum-vault.vercel.app/",image:"assets/builds/optimum-vault.png"},
-  {name:"Community card gen",category:"Tool",url:"https://optimum-licence.vercel.app/",image:"assets/builds/community-card-gen.png"},
+  {name:"Community card gen",category:"Tool",url:"https://optimum-licence.vercel.app/",image:"assets/builds/community-card-gen.png",contribution:true,contributionType:"Community tool",contributionDescription:"A small utility for creating an Optimum-inspired member card."},
   {name:"Ion wake",category:"Game",url:"https://lark-raven.grok.me/",image:"assets/builds/ion-wake.png"},
   {name:"Flux",category:"Tool",url:"https://optimum-flux-guide.lovable.app/chat",image:"assets/builds/flux.png"},
   {name:"Flip and match",category:"Game",url:"https://optimum-mem-match.lovable.app/",image:"assets/builds/flip-and-match.png"},
@@ -14,7 +14,7 @@ const builds = [
 const artworks = [
   "art-7","art-20","art-13","art-21","art-22","art-29","art-23","art-3","art-14","art-15","art-24","art-5","art-10","art-4","art-2","art-17","art-25","art-19","art-28","art-18","art-8","art-9","art-11","art-1","art-26","art-27","art-12","art-6","art-16"
 ].map((name,i)=>({image:`assets/artworks/${name}.webp`,alt:`Optimum artwork ${name.replace("art-","")}`,index:i}));
-const SOCIAL_LINKS={discord:"",x:"",github:""};
+const SOCIAL_LINKS={discord:"",x:"https://x.com/l0nw0lfx",github:"https://github.com/l0nw0lf"};
 const $=(s,root=document)=>root.querySelector(s);
 const $$=(s,root=document)=>[...root.querySelectorAll(s)];
 const toast=$(".toast");
@@ -46,6 +46,20 @@ function openArt(index){currentArt=(index+artworks.length)%artworks.length;const
 function closeArt(){lightbox.hidden=true;document.body.style.overflow="";if(previousFocus)previousFocus.focus()}
 artworks.forEach((art,i)=>{const b=document.createElement("button");b.type="button";b.className="art-tile";b.setAttribute("aria-label",`View artwork ${i+1}`);const img=document.createElement("img");img.src=art.image;img.alt=art.alt;img.loading=i<8?"eager":"lazy";img.decoding="async";b.append(img);b.addEventListener("click",()=>openArt(i));artGrid.append(b)});
 $("#art-count").textContent=`${String(artworks.length).padStart(2,"0")} PIECES`;
+const contributionBuilds=builds.filter(project=>project.contribution);
+$("#build-total").textContent=String(builds.length).padStart(2,"0");
+$("#art-total").textContent=String(artworks.length).padStart(2,"0");
+$("#contribution-total").textContent=String(contributionBuilds.length).padStart(2,"0");
+const contributionGrid=$("#contribution-grid");
+contributionBuilds.forEach(project=>{
+  const card=document.createElement("a");card.className="contribution-card";card.href=project.url;card.target="_blank";card.rel="noopener noreferrer";
+  const image=document.createElement("img");image.src=project.image;image.alt=project.name+" preview";image.loading="lazy";
+  const body=document.createElement("span");body.className="contribution-card-copy";
+  const label=document.createElement("small");label.textContent=project.contributionType||"Community contribution";
+  const title=document.createElement("strong");title.textContent=project.name;
+  const description=document.createElement("span");description.textContent=project.contributionDescription||"A project made for the Optimum ecosystem.";
+  body.append(label,title,description);const arrow=document.createElement("i");arrow.textContent="↗";card.append(image,body,arrow);contributionGrid.append(card);
+});
 $(".lightbox-close").addEventListener("click",closeArt);
 $(".lightbox-prev").addEventListener("click",()=>openArt(currentArt-1));
 $(".lightbox-next").addEventListener("click",()=>openArt(currentArt+1));
