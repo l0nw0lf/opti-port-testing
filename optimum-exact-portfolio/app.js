@@ -18,7 +18,6 @@ const SOCIAL_LINKS={discord:"",x:"https://x.com/l0nw0lfx",github:"https://github
 const $=(s,root=document)=>root.querySelector(s);
 const $$=(s,root=document)=>[...root.querySelectorAll(s)];
 const toast=$(".toast");
-const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 let toastTimer;
 function notify(message){toast.textContent=message;toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),2600)}
 function projectCard(project,index,featured=false){
@@ -71,8 +70,8 @@ menuButton.addEventListener("click",()=>{const open=nav.classList.toggle("open")
 $$(".nav-link").forEach(link=>link.addEventListener("click",()=>{nav.classList.remove("open");menuButton.setAttribute("aria-expanded","false")}));
 const navTargets=$$(".nav-link").map(a=>$(a.getAttribute("href"))).filter(Boolean);
 if("IntersectionObserver"in window){const navObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){$$(".nav-link").forEach(a=>a.classList.toggle("active",a.getAttribute("href")===`#${entry.target.id}`))}}),{rootMargin:"-35% 0px -55% 0px"});navTargets.forEach(s=>navObserver.observe(s))}
-const revealEls=$(".reveal");
-if("IntersectionObserver"in window&&!reduceMotion){const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{entry.target.classList.toggle("is-visible",entry.isIntersecting)}),{threshold:.14,rootMargin:"0px 0px -6% 0px"});revealEls.forEach(el=>revealObserver.observe(el))}else revealEls.forEach(el=>el.classList.add("is-visible"));
+const revealEls=$$(".reveal");
+if("IntersectionObserver"in window){const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");revealObserver.unobserve(entry.target)}}),{threshold:.12});revealEls.forEach(el=>revealObserver.observe(el))}else revealEls.forEach(el=>el.classList.add("is-visible"));
 const progress=$(".scroll-progress");
 function updateProgress(){const max=document.documentElement.scrollHeight-window.innerHeight;progress.style.width=`${max>0?(window.scrollY/max)*100:0}%`}
 window.addEventListener("scroll",updateProgress,{passive:true});updateProgress();
@@ -81,6 +80,7 @@ Object.entries(SOCIAL_LINKS).forEach(([name,url])=>{if(!url)return;const a=docum
 if(!socials.children.length){const note=document.createElement("span");note.className="copyright";note.textContent="SOCIAL LINKS TO BE ADDED";socials.append(note)}
 
 /* Scroll-linked motion system */
+const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const motionTargets=[
   {selector:".hero-visual",property:"--hero-shift",factor:-.105},
   {selector:".hero-visual",property:"--hero-tilt",factor:-.0018,suffix:"deg"},
@@ -108,9 +108,9 @@ paintScrollMotion();
 const artTiles=$$(".art-tile");
 if("IntersectionObserver"in window&&!reduceMotion){
   const artRevealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
-    entry.target.classList.toggle("in-view",entry.isIntersecting);
-  }),{threshold:.06,rootMargin:"0px 0px -3% 0px"});
-  artTiles.forEach((tile,i)=>{tile.style.transitionDelay=(i%4)*55+"ms";artRevealObserver.observe(tile)});
+    if(entry.isIntersecting){entry.target.classList.add("in-view");artRevealObserver.unobserve(entry.target)}
+  }),{threshold:.08,rootMargin:"0px 0px -5% 0px"});
+  artTiles.forEach((tile,i)=>{tile.style.transitionDelay=(i%4)*65+"ms";artRevealObserver.observe(tile)});
 }else artTiles.forEach(tile=>tile.classList.add("in-view"));
 const scrollCue=document.createElement("div");scrollCue.className="scroll-cue";scrollCue.setAttribute("aria-hidden","true");scrollCue.textContent="↓";document.body.append(scrollCue);
 function cueVisibility(){scrollCue.classList.toggle("visible",window.scrollY>500&&window.innerHeight+window.scrollY<document.documentElement.scrollHeight-180)}
