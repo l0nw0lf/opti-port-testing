@@ -12,6 +12,7 @@ const builds = [
   {name:"Optimum speed run",category:"Game",url:"https://ultra-pulse.lovable.app/",image:"assets/builds/optimum-speed-run.png"}
 ];
 const artworks = [
+  {image:"assets/artworks/art-30.webp",alt:"Boxing training character artwork",index:0},
   "art-7","art-20","art-13","art-21","art-22","art-29","art-23","art-3","art-14","art-15","art-24","art-5","art-10","art-4","art-2","art-17","art-25","art-19","art-28","art-18","art-8","art-9","art-11","art-1","art-26","art-27","art-12","art-6","art-16"
 ].map((name,i)=>({image:`assets/artworks/${name}.webp`,alt:`Optimum artwork ${name.replace("art-","")}`,index:i}));
 const SOCIAL_LINKS={discord:"",x:"https://x.com/l0nw0lfx",github:"https://github.com/l0nw0lf"};
