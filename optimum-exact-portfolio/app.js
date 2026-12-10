@@ -64,3 +64,40 @@ window.addEventListener("scroll",updateProgress,{passive:true});updateProgress()
 const socials=$("#social-links");
 Object.entries(SOCIAL_LINKS).forEach(([name,url])=>{if(!url)return;const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=name==="x"?"X":name.toUpperCase();a.setAttribute("aria-label",name);socials.append(a)});
 if(!socials.children.length){const note=document.createElement("span");note.className="copyright";note.textContent="SOCIAL LINKS TO BE ADDED";socials.append(note)}
+
+/* Scroll-linked motion system */
+const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const motionTargets=[
+  {selector:".hero-visual",property:"--hero-shift",factor:-.105},
+  {selector:".hero-visual",property:"--hero-tilt",factor:-.0018,suffix:"deg"},
+  {selector:".contribution-visual",property:"--depth-shift",factor:-.075},
+  {selector:".about-image img",property:"--about-shift",factor:-.055}
+];
+let motionFrame=0;
+function paintScrollMotion(){
+  motionFrame=0;
+  if(reduceMotion)return;
+  const vh=window.innerHeight||1;
+  motionTargets.forEach(item=>{
+    document.querySelectorAll(item.selector).forEach(el=>{
+      const rect=el.getBoundingClientRect();
+      const progress=(rect.top+rect.height*.5-vh*.5)/vh;
+      const value=progress*item.factor*vh;
+      el.style.setProperty(item.property, value.toFixed(2)+(item.suffix||"px"));
+    });
+  });
+}
+function requestMotion(){if(!motionFrame)motionFrame=requestAnimationFrame(paintScrollMotion)}
+window.addEventListener("scroll",requestMotion,{passive:true});
+window.addEventListener("resize",requestMotion,{passive:true});
+paintScrollMotion();
+const artTiles=$$(".art-tile");
+if("IntersectionObserver"in window&&!reduceMotion){
+  const artRevealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
+    if(entry.isIntersecting){entry.target.classList.add("in-view");artRevealObserver.unobserve(entry.target)}
+  }),{threshold:.08,rootMargin:"0px 0px -5% 0px"});
+  artTiles.forEach((tile,i)=>{tile.style.transitionDelay=(i%4)*65+"ms";artRevealObserver.observe(tile)});
+}else artTiles.forEach(tile=>tile.classList.add("in-view"));
+const scrollCue=document.createElement("div");scrollCue.className="scroll-cue";scrollCue.setAttribute("aria-hidden","true");scrollCue.textContent="↓";document.body.append(scrollCue);
+function cueVisibility(){scrollCue.classList.toggle("visible",window.scrollY>500&&window.innerHeight+window.scrollY<document.documentElement.scrollHeight-180)}
+window.addEventListener("scroll",cueVisibility,{passive:true});cueVisibility();
