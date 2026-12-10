@@ -101,3 +101,31 @@ if("IntersectionObserver"in window&&!reduceMotion){
 const scrollCue=document.createElement("div");scrollCue.className="scroll-cue";scrollCue.setAttribute("aria-hidden","true");scrollCue.textContent="↓";document.body.append(scrollCue);
 function cueVisibility(){scrollCue.classList.toggle("visible",window.scrollY>500&&window.innerHeight+window.scrollY<document.documentElement.scrollHeight-180)}
 window.addEventListener("scroll",cueVisibility,{passive:true});cueVisibility();
+
+/* Vertical scroll drives the horizontal featured-work reel on larger screens */
+const showcase=$("#build-showcase"),showcaseSticky=$(".build-showcase-sticky"),showcaseTrack=$("#featured-builds"),showcaseRail=$(".showcase-rail-line i"),showcaseCounter=$("#showcase-counter");
+let showcaseDistance=0,showcaseStart=0,showcaseEnd=0,showcaseFrame=0;
+function measureShowcase(){
+  if(!showcase||!showcaseTrack)return;
+  if(window.innerWidth<=720||reduceMotion){showcase.style.height="auto";showcaseTrack.style.transform="";showcaseDistance=0;return}
+  showcaseDistance=Math.max(0,showcaseTrack.scrollWidth-showcaseSticky.clientWidth+1);
+  const stickyTop=parseFloat(getComputedStyle(showcaseSticky).top)||82;
+  showcase.style.height=(window.innerHeight-stickyTop+showcaseDistance)+"px";
+  showcaseStart=showcase.getBoundingClientRect().top+window.scrollY;
+  showcaseEnd=showcaseStart+showcase.offsetHeight-showcaseSticky.offsetHeight;
+  updateShowcase();
+}
+function updateShowcase(){
+  if(window.innerWidth<=720||reduceMotion||!showcaseDistance)return;
+  const progress=Math.max(0,Math.min(1,(window.scrollY-showcaseStart)/Math.max(1,showcaseEnd-showcaseStart)));
+  showcaseTrack.style.transform=`translate3d(${-showcaseDistance*progress}px,0,0)`;
+  if(showcaseRail)showcaseRail.style.width=(progress*100)+"%";
+  if(showcaseCounter){const total=Math.max(1,showcaseTrack.children.length);const active=Math.min(total,Math.floor(progress*(total-1))+1);showcaseCounter.textContent=String(active).padStart(2,"0")+" — "+String(total).padStart(2,"0")}
+}
+function scheduleShowcase(){if(!showcaseFrame)showcaseFrame=requestAnimationFrame(()=>{showcaseFrame=0;updateShowcase()})}
+window.addEventListener("scroll",scheduleShowcase,{passive:true});
+window.addEventListener("resize",measureShowcase);
+if("ResizeObserver"in window&&showcaseTrack)new ResizeObserver(measureShowcase).observe(showcaseTrack);
+measureShowcase();
+const contributionSection=$(".contribution-section");
+if(contributionSection&&"IntersectionObserver"in window){const contributionObserver=new IntersectionObserver(entries=>entries.forEach(entry=>contributionSection.classList.toggle("is-active",entry.isIntersecting)),{threshold:.25});contributionObserver.observe(contributionSection)}
